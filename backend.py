@@ -8,7 +8,6 @@ load_dotenv()
 TEAM_API_KEY = os.getenv("TEAM_API_KEY")
 os.environ["TEAM_API_KEY"] = TEAM_API_KEY
 
-
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from langdetect import detect
@@ -18,7 +17,6 @@ GOOGLE_MAPS_API_KEY = os.getenv("GOOGLE_MAPS_API_KEY")
 
 doc_model = ModelFactory.get(os.getenv("DOC_MODEL_ID"))
 summ_model = ModelFactory.get(os.getenv("SUMM_MODEL_ID"))
-news_model = ModelFactory.get(os.getenv("NEWS_MODEL_ID"))
 main_agent = AgentFactory.get(os.getenv("AGENT_MODEL_ID"))
 
 app = Flask(__name__)
@@ -127,19 +125,78 @@ def find_health_centers():
         route = get_route(latitude, longitude, first_center["latitude"], first_center["longitude"])
         return jsonify({"nearest_health_centers": health_centers, "route": route})
     except Exception as e:
-        return jsonify({"error": str(e)}), 500
-
+        return jsonify({"error": str(e)}), 500 
+       
 @app.route("/news", methods=["POST"])
 def get_news():
     try:
         data = request.json
-        language = data.get("language", "")
-        if not language:
-            return jsonify({"error": "Language selection is required"}), 400
-        news = news_model.run({"language": language})
-        return jsonify({"news": clean_and_format_response(str(news))})
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+        language = data.get("language", "English")
 
+        url = (
+            "https://newsapi.org/v2/everything?"
+            "q=healthcare OR hospital OR disease OR medicine&"
+            "language=en&"
+            "sortBy=publishedAt&"
+            "pageSize=5&"
+            "apiKey=1a813da2f45545be8429f0108750e6c3"
+        )
+
+        response = requests.get(url).json()
+
+        if "articles" not in response:
+            return jsonify({"error": "Unable to fetch news"}), 500
+
+        formatted_news = ""
+
+        for article in response["articles"]:
+
+            title = article.get("title", "")
+            description = article.get("description", "")
+            content = article.get("content", "")
+
+            if language != "English":
+
+                prompt = f"""
+Translate EVERYTHING inside the values below into {language}.
+
+IMPORTANT RULES:
+- Keep labels EXACTLY the same
+- Translate ALL sentences fully
+- Do NOT skip any text
+- Do NOT summarize
+- Return EXACT format only
+
+Title: {title}
+Description: {description}
+Content: {content}
+"""
+
+                translated = main_agent.run(prompt)["data"]["output"]
+
+                formatted_news += (
+                    translated.strip() + "\n"
+                    f"URL: {article.get('url','')}\n"
+                    f"Source: {article['source']['name']}\n"
+                    f"Date: {article.get('publishedAt','')}\n\n"
+                )
+
+            else:
+
+                formatted_news += (
+                    f"Title: {title}\n"
+                    f"Description: {description}\n"
+                    f"Content: {content}\n"
+                    f"URL: {article.get('url','')}\n"
+                    f"Source: {article['source']['name']}\n"
+                    f"Date: {article.get('publishedAt','')}\n\n"
+                )
+
+        return jsonify({"news": formatted_news})
+
+    except Exception as e:
+        print("NEWS ERROR:", e)
+        return jsonify({"error": str(e)}), 500
+    
 if __name__ == "__main__":
     app.run(debug=True, port=5000)

@@ -13,8 +13,8 @@ const translations = [
   { lang: "বাংলা", text: "এআই-চালিত স্বাস্থ্য সহায়তা" },
   { lang: "मराठी", text: "एआय-सक्षम आरोग्य मदत" },
   { lang: "தமிழ்", text: "ஏஐ இயக்கப்படும் ஆரோக்கிய ஆதரவு" },
+  { lang: "ಕನ್ನಡ", text: "ಎಐ ಆಧಾರಿತ ಆರೋಗ್ಯ ಸಹಾಯ" },
 ]
-
 export default function Hero() {
   const [index, setIndex] = useState(0)
   const router = useRouter()

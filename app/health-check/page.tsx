@@ -13,6 +13,7 @@ const translations = [
   { lang: "বাংলা", heading: "স্বাস্থ্য পরীক্ষা", placeholder: "আপনার উপসর্গ বর্ণনা করুন..." },
   { lang: "मराठी", heading: "आरोग्य तपासणी", placeholder: "तुमच्या लक्षणांचे वर्णन करा..." },
   { lang: "தமிழ்", heading: "ஆரோக்கிய சோதனை", placeholder: "உங்கள் அறிகுறிகளை விவரிக்கவும்..." },
+  { lang: "ಕನ್ನಡ", heading: "ಆರೋಗ್ಯ ತಪಾಸಣೆ", placeholder: "ನಿಮ್ಮ ರೋಗಲಕ್ಷಣಗಳನ್ನು ವಿವರಿಸಿ..." },
 ]
 
 const loadingMessages = [
@@ -178,4 +179,3 @@ export default function HealthCheck() {
     </>
   )
 }
-

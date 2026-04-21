@@ -12,6 +12,7 @@ const translations = [
   { lang: "বাংলা", text: "আপনার স্বাস্থ্য, আমাদের অগ্রাধিকার" },
   { lang: "मराठी", text: "तुमचे आरोग्य, आमची प्राधान्यता" },
   { lang: "தமிழ்", text: "உங்கள் ஆரோக்கியம், எங்கள் முன்னுரிமை" },
+  { lang: "ಕನ್ನಡ", text: "ನಿಮ್ಮ ಆರೋಗ್ಯ, ನಮ್ಮ ಆದ್ಯತೆ" },
 ];
 
 function FloatingPaths({ position }: { position: number }) {
@@ -110,4 +111,3 @@ export default function BackgroundPaths() {
     </div>
   );
 }
-

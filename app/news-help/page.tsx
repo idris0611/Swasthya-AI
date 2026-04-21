@@ -7,6 +7,7 @@ import { ExternalLink, Search, Newspaper } from "lucide-react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 
+
 interface NewsArticle {
   title: string
   description: string
@@ -81,6 +82,16 @@ const translations = [
     homeButtonText: "முகப்பு பக்கத்திற்கு திரும்புக",
     readMore: "மேலும் படிக்க",
   },
+  {
+    lang: "ಕನ್ನಡ",
+    heading: "ಆರೋಗ್ಯ ಸುದ್ದಿ ಪಡೆಯಿರಿ",
+    placeholder: "ಭಾಷೆ ಆಯ್ಕೆ ಮಾಡಿ...",
+    buttonText: "ಸುದ್ದಿ ಪಡೆಯಿರಿ",
+    loadingText: "ಸುದ್ದಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+    responseTitle: "ಸುದ್ದಿ ಫಲಿತಾಂಶಗಳು",
+    homeButtonText: "ಮುಖಪುಟಕ್ಕೆ ಹಿಂದಿರುಗಿ",
+    readMore: "ಇನ್ನಷ್ಟು ಓದಿ",
+  },
 ];
 
 export default function NewsHelp() {
@@ -89,10 +100,12 @@ export default function NewsHelp() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [articles, setArticles] = useState<NewsArticle[]>([])
-  const [index, setIndex] = useState(0) // Index for translations
+  const [index, setIndex] = useState(0)
+  const [news, setNews] = useState("")
   const router = useRouter()
 
   const languages = [
+    "English",
     "Hindi",
     "Marathi",
     "Bengali",
@@ -105,7 +118,6 @@ export default function NewsHelp() {
     "Odia",
   ]
 
-  // Find the corresponding translation index based on the selected language
   useEffect(() => {
     const langMap: Record<string, number> = {
       "Hindi": 1,
@@ -113,16 +125,15 @@ export default function NewsHelp() {
       "Bengali": 3,
       "Tamil": 5,
       "Gujarati": 2,
-      "English": 0
+      "English": 0,
+      "Kannada": 6,
     }
-    
     setIndex(langMap[language] || 0)
   }, [language])
 
   const parseNewsResponse = (responseText: string) => {
     try {
-      // Split the response into articles
-      const articleBlocks = responseText.split("\n\nTitle: ")
+      const articleBlocks = responseText.split("Title: ")
       const parsedArticles: NewsArticle[] = []
 
       articleBlocks.forEach((block, index) => {
@@ -151,44 +162,38 @@ export default function NewsHelp() {
       setArticles(parsedArticles)
     } catch (error) {
       console.error("Error parsing news response:", error)
-      setError("समाचार डेटा पार्स करने में त्रुटि हुई। कृपया पुनः प्रयास करें।")
+      setError("ಸುದ್ದಿ ಡೇಟಾ ಲೋಡ್ ಮಾಡಲು ದೋಷ ಸಂಭವಿಸಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.")
     }
   }
 
   const handleGetNews = async () => {
-    setLoading(true)
-    setError(null)
+  try {
+    const res = await fetch("http://127.0.0.1:5000/news", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ language }),
+    })
 
-    try {
-      // Fetch news from the API
-      const res = await fetch("http://127.0.0.1:5000/news", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ language }),
-      })
+    const data = await res.json()
 
-      if (!res.ok) {
-        throw new Error(`HTTP error! status: ${res.status}`)
-      }
+    console.log("NEWS RESPONSE:", data) // debug line
 
-      const data = await res.json()
-      setApiResponse(data)
-
-      if (data.news) {
-        parseNewsResponse(data.news)
-      }
-    } catch (error) {
-      console.error("Error fetching news:", error)
-      setError("समाचार प्राप्त करने में त्रुटि हुई। कृपया पुनः प्रयास करें।")
-    } finally {
-      setLoading(false)
+    if (data.error) {
+      setNews("Error fetching news. Please try again.")
+    } else {
+      parseNewsResponse(data.news)
     }
+
+  } catch (error) {
+    console.error("Fetch error:", error)
+    setNews("Failed to connect to backend.")
   }
+}
 
   const formatDate = (dateString: string) => {
     try {
       const date = new Date(dateString)
-      return new Intl.DateTimeFormat("hi-IN", {
+      return new Intl.DateTimeFormat("kn-IN", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -200,7 +205,6 @@ export default function NewsHelp() {
     }
   }
 
-  // Get translation for the currently selected language
   const getTranslation = (key: string) => {
     const currentTranslation = translations[index]
     return currentTranslation[key as keyof typeof currentTranslation] || ""
@@ -210,7 +214,6 @@ export default function NewsHelp() {
     <div className="min-h-screen flex flex-col bg-black dark:bg-black text-white">
       <Navbar />
       
-      {/* Search Section - Fixed at Top */}
       <div className="bg-black dark:bg-black text-white py-8 px-4 shadow-md">
         <div className="max-w-6xl mx-auto">
           <h1 className="text-3xl font-bold text-white mb-6 text-center">{getTranslation("heading")}</h1>
@@ -240,9 +243,7 @@ export default function NewsHelp() {
             </Button>
           </div>
         </div>
-      </div>
-      
-      {/* Results Section - Expanded Area Below */}
+      </div>      
       <div className="flex-grow dark:bg-black text-white px-4 py-8">
         <div className="max-w-6xl mx-auto">
           {loading ? (
@@ -260,7 +261,6 @@ export default function NewsHelp() {
                 {translations[index].responseTitle}
               </h2>
               
-              {/* News Articles */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                 {articles.map((article, idx) => (
                   <div 
@@ -302,7 +302,6 @@ export default function NewsHelp() {
         </div>
       </div>
       
-      {/* Back to Home Button */}
       <div className="dark:bg-black text-white pb-8 px-4">
         <div className="max-w-6xl mx-auto">
           <Button

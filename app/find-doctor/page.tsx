@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { useRouter } from "next/navigation"
-import { Search } from "lucide-react"
+import { Search, ExternalLink, MapPin } from "lucide-react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 import Link from "next/link"
@@ -11,11 +11,12 @@ import Link from "next/link"
 export default function FindDoctor() {
   const [condition, setCondition] = useState("")
   const [location, setLocation] = useState("")
-  const [apiResponse, setApiResponse] = useState(null)
+  const [apiResponse, setApiResponse] = useState<any>(null)
   const [loading, setLoading] = useState(false)
   const router = useRouter()
 
   const handleFindDoctors = async () => {
+    if (!condition || !location) return alert("Please fill in both fields")
     setLoading(true)
     try {
       const res = await fetch("http://127.0.0.1:5000/doctors", {
@@ -34,144 +35,134 @@ export default function FindDoctor() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-black dark:bg-black text-white text-white">
+    <div className="min-h-screen flex flex-col bg-black text-white">
       <Navbar />
 
-      {/* Search Section - Fixed at Top */}
-      <div className="bg-black dark:bg-black text-white py-6 sm:py-8 px-3 sm:px-4 shadow-md">
-        <div className="max-w-6xl mx-auto">
-          <h1 className="text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-6 text-center">Find Nearby Doctors</h1>
+      {/* Search Section */}
+      <div className="bg-black py-8 px-4 border-b border-gray-800 shadow-2xl">
+        <div className="max-w-6xl mx-auto text-center">
+          <h1 className="text-3xl sm:text-4xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+            Find Nearby Doctors
+          </h1>
 
-          <div className="flex flex-col md:flex-row gap-3 sm:gap-4 items-stretch">
-            <div className="flex-1">
-              <input
-                className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-black dark:bg-black text-white placeholder-gray-400 border border-gray-700 text-sm sm:text-base"
-                placeholder="Enter your health condition..."
-                value={condition}
-                onChange={(e) => setCondition(e.target.value)}
-              />
-            </div>
-
-            <div className="flex-1">
-              <input
-                className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-black dark:bg-black text-white placeholder-gray-400 border border-gray-700 text-sm sm:text-base"
-                placeholder="Enter your location..."
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-              />
-            </div>
-
+          <div className="flex flex-col md:flex-row gap-4 items-stretch max-w-4xl mx-auto">
+            <input
+              className="flex-1 px-4 py-3 rounded-lg bg-gray-900 text-white placeholder-gray-500 border border-gray-700 focus:border-blue-500 outline-none transition-all"
+              placeholder="Health condition (e.g. Back Pain)"
+              value={condition}
+              onChange={(e) => setCondition(e.target.value)}
+            />
+            <input
+              className="flex-1 px-4 py-3 rounded-lg bg-gray-900 text-white placeholder-gray-500 border border-gray-700 focus:border-blue-500 outline-none transition-all"
+              placeholder="City or Area"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+            />
             <Button
-              className="flex items-center justify-center gap-2 hover:bg-[#b9b9b9] text-sm sm:text-base py-2 sm:py-3"
+              className="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 font-semibold"
               onClick={handleFindDoctors}
               disabled={loading}
             >
-              <Search size={16} className="sm:size-20" />
-              {loading ? "Searching..." : "Find Doctors"}
+              {loading ? "Searching..." : <><Search size={18} className="mr-2" /> Find Doctors</>}
             </Button>
           </div>
         </div>
       </div>
 
-      {/* Results Section - Expanded Area Below */}
-      <div className="flex-grow dark:bg-black text-white px-4 py-8">
+      {/* Results Section */}
+      <main className="flex-grow bg-black px-4 py-12">
         <div className="max-w-6xl mx-auto">
-          {apiResponse && apiResponse.doctors ? (
+          {apiResponse?.doctors ? (
             <div>
-              <h2 className="text-2xl font-semibold mb-6 text-white pb-2 border-b border-gray-700">Doctors Found</h2>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              <h2 className="text-xl font-medium mb-8 text-gray-400">Search Results</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {apiResponse.doctors
-                  .split("\n\n--------------------------------------------------\n")
-                  .map((doctor, index) => {
-                    const doctorInfo = {}
-                    doctor.split("\n").forEach((line) => {
-                      if (line.includes(": ")) {
-                        const [key, value] = line.split(": ")
-                        doctorInfo[key] = value
+                  .split(/\n\n|---|_________________/)
+                  .filter((block: string) => block.trim().length > 15)
+                  .map((doctorBlock: string, index: number) => {
+                    const info: any = {}
+                    
+                    // Improved parsing for AI text
+                    doctorBlock.split("\n").forEach(line => {
+                      const cleanLine = line.replace(/[*#]/g, "").trim()
+                      if (cleanLine.includes(":")) {
+                        const [key, ...valParts] = cleanLine.split(":")
+                        info[key.trim().toLowerCase()] = valParts.join(":").trim()
                       }
                     })
 
+                    // Smart Mapping
+                    const getVal = (keys: string[]) => {
+                      const found = Object.keys(info).find(k => keys.some(pk => k.includes(pk)))
+                      return found ? info[found] : null
+                    }
+
+                    const name = getVal(["name", "doctor"])
+                    const specialty = getVal(["specialization", "specialty", "type"])
+                    const experience = getVal(["experience", "years"])
+                    const fee = getVal(["fee", "consultation", "cost"])
+                    const address = getVal(["location", "address", "clinic"])
+                    const profileLink = getVal(["about", "profile", "link", "url"])
+
                     return (
-                      <div
-                        key={index}
-                        className="bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-shadow p-4 sm:p-6 flex flex-col border border-gray-700"
-                      >
-                        <h3 className="text-lg sm:text-xl font-semibold text-blue-400 mb-2">{doctorInfo["Name"]}</h3>
+                      <div key={index} className="bg-gray-900/50 border border-gray-800 rounded-xl p-6 flex flex-col hover:border-blue-500/50 transition-colors">
+                        <h3 className="text-xl font-bold text-white mb-1">{name || "Doctor Details"}</h3>
+                        <p className="text-blue-400 text-sm font-medium mb-4 uppercase tracking-wider">
+                          {specialty || "General Practitioner"}
+                        </p>
 
-                        <div className="mb-3 sm:mb-4">
-                          <span className="inline-block bg-blue-900 text-blue-200 px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-medium">
-                            {doctorInfo["Specialization"]}
-                          </span>
+                        <div className="space-y-3 mb-6 flex-grow">
+                          <div className="flex text-sm">
+                            <span className="text-gray-500 w-24 shrink-0">Experience:</span>
+                            <span className="text-gray-200">{experience || "N/A"}</span>
+                          </div>
+                          <div className="flex text-sm">
+                            <span className="text-gray-500 w-24 shrink-0">Fees:</span>
+                            <span className="text-emerald-400 font-medium">{fee || "TBD"}</span>
+                          </div>
+                          <div className="flex text-sm">
+                            <MapPin size={16} className="text-gray-500 w-24 shrink-0 mr-1" />
+                            <span className="text-gray-300 italic">{address || "Contact for location"}</span>
+                          </div>
                         </div>
 
-                        <div className="space-y-2 sm:space-y-3 text-gray-300 flex-grow text-sm sm:text-base">
-                          <p className="flex items-start">
-                            <span className="font-medium min-w-16 sm:min-w-24 inline-block">Experience:</span>
-                            <span>{doctorInfo["Experience"]}</span>
-                          </p>
-
-                          <p className="flex items-start">
-                            <span className="font-medium min-w-16 sm:min-w-24 inline-block">Fee:</span>
-                            <span>{doctorInfo["Consultation Fee"]}</span>
-                          </p>
-
-                          <p className="flex items-start">
-                            <span className="font-medium min-w-16 sm:min-w-24 inline-block">Location:</span>
-                            <span className="text-xs sm:text-sm">{doctorInfo["Location"]}</span>
-                          </p>
-                        </div>
-
-                        <div className="mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-gray-700">
-                          <Link
-                            href={doctorInfo["About Doctor"]}
-                            target="_blank"
-                            className="text-blue-400 hover:text-blue-300 font-medium text-xs sm:text-sm inline-flex items-center"
-                          >
-                            View Profile
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              className="h-3 w-3 sm:h-4 sm:w-4 ml-1"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                              />
-                            </svg>
-                          </Link>
-                        </div>
+                        <Link
+                          href={profileLink || "#"}
+                          target={profileLink ? "_blank" : "_self"}
+                          className={`mt-4 w-full py-2 rounded-lg text-center text-sm font-bold transition-all flex items-center justify-center gap-2 
+                            ${profileLink 
+                              ? "bg-blue-600/10 text-blue-400 hover:bg-blue-600 hover:text-white" 
+                              : "bg-gray-800 text-gray-500 cursor-not-allowed"}`}
+                        >
+                          {profileLink ? "View Full Profile" : "No Link Available"}
+                          {profileLink && <ExternalLink size={14} />}
+                        </Link>
                       </div>
                     )
                   })}
               </div>
             </div>
           ) : (
-            <div className="dark:bg-black text-white shadow-md p-8 text-center border border-gray-700 rounded-lg">
-              <div className="flex flex-col items-center justify-center py-12">
-                <Search size={48} className="text-gray-500 mb-4" />
-                <p className="text-gray-400 text-lg">
-                  Enter your health condition and location to find doctors near you
-                </p>
+            <div className="py-20 text-center border-2 border-dashed border-gray-800 rounded-2xl">
+              <div className="bg-gray-900 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Search className="text-gray-600" />
               </div>
+              <h3 className="text-gray-400 text-lg">
+                {apiResponse?.error ? apiResponse.error : "Enter details above to see available doctors"}
+              </h3>
             </div>
           )}
         </div>
-      </div>
+      </main>
 
-      {/* Back to Home Button */}
-      <div className="dark:bg-black text-white pb-8 px-4">
-        <div className="max-w-6xl mx-auto">
+      <div className="bg-black py-8 border-t border-gray-900">
+        <div className="max-w-6xl mx-auto px-4">
           <Button
-            variant="outline"
-            className="flex items-center justify-center gap-2 hover:bg-[#b9b9b9]"
+            variant="ghost"
+            className="text-gray-500 hover:text-white"
             onClick={() => router.push("/")}
           >
-            Back to Home
+            ← Back to Dashboard
           </Button>
         </div>
       </div>
@@ -180,4 +171,3 @@ export default function FindDoctor() {
     </div>
   )
 }
-

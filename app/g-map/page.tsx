@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Navbar from "@/components/navbar"
 import Footer from "@/components/footer"
 
-const GOOGLE_MAPS_API_KEY = ""
+const GOOGLE_MAPS_API_KEY = "AIzaSyDTR3ZuFhGQCI61ktav_y2XwQPkPGWP5QE"
 
 declare global {
   interface Window {

@@ -5,12 +5,13 @@ import { useEffect, useState } from "react"
 import { ChevronDown, ChevronUp } from "lucide-react" // Icons for dropdown
 
 const translations = [
-  { lang: "English", text: "GramAarogya" },
-  { lang: "हिन्दी", text: "ग्रामआरोग्य" },
-  { lang: "ગુજરાતી", text: "ગ્રામઆરોગ્ય" },
-  { lang: "বাংলা", text: "গ্রামআরোগ্য" },
-  { lang: "मराठी", text: "ग्रामआरोग्य" },
-  { lang: "தமிழ்", text: "கிராமாரோக்கிய" },
+  { lang: "English", text: "Swasthya AI" },
+  { lang: "हिन्दी", text: "स्वास्थ्य एआई" },
+  { lang: "ગુજરાતી", text: "સ્વાસ્થ્ય એઆઈ" },
+  { lang: "বাংলা", text: "স্বাস্থ্য এআই" },
+  { lang: "मराठी", text: "स्वास्थ्य एआय" },
+  { lang: "தமிழ்", text: "ஸ்வாஸ்த்யா ஏஐ" },
+  { lang: "ಕನ್ನಡ", text: "ಸ್ವಾಸ್ಥ್ಯ ಎಐ" },
 ]
 
 const greetings = [
@@ -20,6 +21,7 @@ const greetings = [
   { lang: "বাংলা", text: "নমস্কার" },
   { lang: "मराठी", text: "नमस्कार" },
   { lang: "தமிழ்", text: "வணக்கம்" },
+  { lang: "ಕನ್ನಡ", text: "ನಮಸ್ಕಾರ" },
 ]
 
 export default function Navbar() {
@@ -45,7 +47,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-lg">
       <div className="container flex h-14 max-w-screen-2xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Left Side: Animated GramAarogya */}
+        {/* Left Side: Animated SwasthyaAI */}
         <div className="flex items-center space-x-2">
           <Link href="/hero" className="mr-6 flex items-center">
             <span className="text-xl font-bold italic transition-all duration-1000 sm:text-2xl lg:text-3xl">
@@ -57,22 +59,19 @@ export default function Navbar() {
         {/* Desktop Navbar Links */}
         <nav className="hidden sm:flex flex-1 items-center justify-center space-x-4 sm:space-x-6 text-sm font-medium">
           <Link href="/health-check" className="transition-colors hover:text-primary">
-            AarogyaMitraAI
+            SwasthyaMitraAI
           </Link>
           <Link href="/find-doctor" className="transition-colors hover:text-primary">
-            AarogyaConnect
+            SwasthyaConnect
           </Link>
           <Link href="/g-map" className="transition-colors hover:text-primary">
-            AarogyaMap
+            SwasthyaMap
           </Link>
           <Link href="/news-help" className="transition-colors hover:text-primary">
-            AarogyaPulse
+            SwasthyaPulse
           </Link>
           <Link href="/health-insights" className="transition-colors hover:text-primary">
-            AarogyaView
-          </Link>
-          <Link href="/our-team" className="transition-colors hover:text-primary">
-            AarogyaParivar
+            SwasthyaView
           </Link>
         </nav>
 
@@ -98,42 +97,35 @@ export default function Navbar() {
                 className="block py-2 text-base font-medium hover:text-primary transition"
                 onClick={() => setDropdownOpen(false)}
               >
-                AarogyaMitraAI
+                SawsthyaMitraAI
               </Link>
               <Link
                 href="/find-doctor"
                 className="block py-2 text-base font-medium hover:text-primary transition"
                 onClick={() => setDropdownOpen(false)}
               >
-                AarogyaConnect
+                SwasthyaConnect
               </Link>
               <Link
                 href="/g-map"
                 className="block py-2 text-base font-medium hover:text-primary transition"
                 onClick={() => setDropdownOpen(false)}
               >
-                AarogyaMap
+                SwasthyaMap
               </Link>
               <Link
                 href="/news-help"
                 className="block py-2 text-base font-medium hover:text-primary transition"
                 onClick={() => setDropdownOpen(false)}
               >
-                AarogyaPulse
+                SwasthyaPulse
               </Link>
               <Link
                 href="/health-insights"
                 className="block py-2 text-base font-medium hover:text-primary transition"
                 onClick={() => setDropdownOpen(false)}
               >
-                AarogyaView
-              </Link>
-              <Link
-                href="/our-team"
-                className="block py-2 text-base font-medium hover:text-primary transition"
-                onClick={() => setDropdownOpen(false)}
-              >
-                AarogyaParivar
+                SwasthyaView
               </Link>
             </div>
           )}

@@ -1,0 +1,291 @@
+{
+    "expiry": 1776401253.3442328,
+    "data": {
+        "6646261c6eb563165658bbb1": {
+            "id": "6646261c6eb563165658bbb1",
+            "name": "GPT-4o",
+            "description": "Creates coherent and contextually relevant textual content based on prompts or certain parameters. Useful for chatbots, content creation, and data augmentation.",
+            "supplier": {
+                "_value_": {
+                    "id": 1777,
+                    "name": "OpenAI",
+                    "code": "openai"
+                },
+                "_name_": "OPENAI",
+                "__objclass__": "{'_generate_next_value_': <function Enum._generate_next_value_ at 0x00000202A6E0BA60>, '__module__': 'aixplain.v1.enums.generated_enums', '__doc__': 'Enum representing available suppliers in the aiXplain platform.', '__str__': <function Supplier.__str__ at 0x00000202A71168E0>, '_new_member_': <built-in method __new__ of type object at 0x00007FFF108A0E30>, '_use_args_': False, '_member_names_': ['AIXPLAIN', 'GOOGLE', 'TIMECHAT', 'CANOPY_LABS', 'COMPOSIO', 'MISTRALAI', 'REVAI', 'SAUTECH', 'AZURE', 'NVIDIA', 'OPENWEATHER', 'SERPAPI', 'FANAR', 'PURETALKAI', 'SUKOON', 'MODERMT', 'PYANNOTE', 'FIRECRAWL', 'RESEMBLEAI', 'MYSHELL', 'BAAI', 'ELEVENLABS', 'LARA_TRANSLATE', 'LAMBDA_AI', 'FIREWORKS_AI', 'XAI', 'OPENAI', 'TAVILY', 'APLICATA', 'BRITISHTELECOM', 'META', 'APPTEK_SPACETOON', 'APPTEK', 'HOUNDIFY', 'RAMSA', 'RDI', 'KATEB', 'KLANGOO', 'VECTARA', 'PICOVOICE', 'SACREBLEU', 'UNIVERSITYOFHELSINKI', 'VUMICHIEN', 'YOURTTS', 'CORE42', 'SCALESERP', 'SPEECHMATICS', 'IBM', 'PLAYHT', 'VOYAGE_AI', 'WIKIPEDIA', 'JINA_AI', 'SAMBANOVA', 'HUME_AI', 'QCRI', 'STABILITYAI', 'TARJAMA', 'LUMA_AI', 'COHERE', 'GROQ_KSA', 'PARADIGM_NETWORKS', 'SESAME_AI_LABS', 'MOONSHOT_AI', 'CREWAI', 'SDAIA', 'UNBABEL', 'DEEPGRAM', 'EBAY', 'IDENTV', 'PANGEANIC', 'TREATMENT', 'HUGGINGFACE', 'STREAMN', 'YDSHIEH', 'AWS', 'DEEPINFRA', 'MARITACA_AI', 'GROQ', 'CEREBRAS', 'TOGETHER_AI'], '_member_map_': {'AIXPLAIN': <Supplier.AIXPLAIN: {'id': 1, 'name': 'aixplain', 'code': 'aixplain'}>, 'GOOGLE': <Supplier.GOOGLE: {'id': 1769, 'name': 'google', 'code': 'google'}>, 'TIMECHAT': <Supplier.TIMECHAT: {'id': 11688, 'name': 'TimeChat', 'code': 'timechat'}>, 'CANOPY_LABS': <Supplier.CANOPY_LABS: {'id': 29334, 'name': 'Canopy Labs', 'code': 'canopy-labs'}>, 'COMPOSIO': <Supplier.COMPOSIO: {'id': 29342, 'name': 'Composio', 'code': 'composio'}>, 'MISTRALAI': <Supplier.MISTRALAI: {'id': 14770, 'name': 'Mistral AI', 'code': 'mistralai'}>, 'REVAI': <Supplier.REVAI: {'id': 1781, 'name': 'revai', 'code': 'revai'}>, 'SAUTECH': <Supplier.SAUTECH: {'id': 1783, 'name': 'sautech', 'code': 'sautech'}>, 'AZURE': <Supplier.AZURE: {'id': 1766, 'name': 'Microsoft', 'code': 'azure'}>, 'NVIDIA': <Supplier.NVIDIA: {'id': 1776, 'name': 'NVIDIA', 'code': 'nvidia'}>, 'OPENWEATHER': <Supplier.OPENWEATHER: {'id': 16249, 'name': 'OpenWeather', 'code': 'openweather'}>, 'SERPAPI': <Supplier.SERPAPI: {'id': 65776, 'name': 'SerpApi', 'code': 'serpapi'}>, 'FANAR': <Supplier.FANAR: {'id': 32961, 'name': 'Fanar', 'code': 'fanar'}>, 'PURETALKAI': <Supplier.PURETALKAI: {'id': 1779, 'name': 'puretalkai', 'code': 'puretalkai'}>, 'SUKOON': <Supplier.SUKOON: {'id': 1806, 'name': 'Sukoon', 'code': 'sukoon'}>, 'MODERMT': <Supplier.MODERMT: {'id': 1775, 'name': 'modermt', 'code': 'modermt'}>, 'PYANNOTE': <Supplier.PYANNOTE: {'id': 1780, 'name': 'pyannoteAI', 'code': 'pyannote'}>, 'FIRECRAWL': <Supplier.FIRECRAWL: {'id': 20131, 'name': 'Firecrawl', 'code': 'firecrawl'}>, 'RESEMBLEAI': <Supplier.RESEMBLEAI: {'id': 14588, 'name': 'Resemble AI', 'code': 'resembleai'}>, 'MYSHELL': <Supplier.MYSHELL: {'id': 11238, 'name': 'MyShell AI', 'code': 'myshell'}>, 'BAAI': <Supplier.BAAI: {'id': 29643, 'name': 'Beijing Academy of Artificial Intelligence', 'code': 'BAAI'}>, 'ELEVENLABS': <Supplier.ELEVENLABS: {'id': 10482, 'name': 'ElevenLabs', 'code': 'elevenlabs'}>, 'LARA_TRANSLATE': <Supplier.LARA_TRANSLATE: {'id': 34640, 'name': 'Lara Translate', 'code': 'lara-translate'}>, 'LAMBDA_AI': <Supplier.LAMBDA_AI: {'id': 32839, 'name': 'Lambda Ai', 'code': 'lambda-ai'}>, 'FIREWORKS_AI': <Supplier.FIREWORKS_AI: {'id': 17852, 'name': 'Fireworks AI', 'code': 'fireworks-ai'}>, 'XAI': <Supplier.XAI: {'id': 24097, 'name': 'xAI', 'code': 'xai'}>, 'OPENAI': <Supplier.OPENAI: {'id': 1777, 'name': 'OpenAI', 'code': 'openai'}>, 'TAVILY': <Supplier.TAVILY: {'id': 19379, 'name': 'Tavily', 'code': 'tavily'}>, 'APLICATA': <Supplier.APLICATA: {'id': 1409, 'name': 'aplicata', 'code': 'aplicata'}>, 'BRITISHTELECOM': <Supplier.BRITISHTELECOM: {'id': 1767, 'name': 'British Telecom', 'code': 'britishtelecom'}>, 'META': <Supplier.META: {'id': 1768, 'name': 'meta', 'code': 'meta'}>, 'APPTEK_SPACETOON': <Supplier.APPTEK_SPACETOON: {'id': 1796, 'name': 'AppTek-SpaceToon', 'code': 'apptek-spacetoon'}>, 'APPTEK': <Supplier.APPTEK: {'id': 1797, 'name': 'AppTek2', 'code': 'apptek'}>, 'HOUNDIFY': <Supplier.HOUNDIFY: {'id': 1770, 'name': 'houndify', 'code': 'houndify'}>, 'RAMSA': <Supplier.RAMSA: {'id': 1804, 'name': 'Ramsa', 'code': 'ramsa'}>, 'RDI': <Supplier.RDI: {'id': 1805, 'name': 'RDI', 'code': 'rdi'}>, 'KATEB': <Supplier.KATEB: {'id': 1772, 'name': 'kateb', 'code': 'kateb'}>, 'KLANGOO': <Supplier.KLANGOO: {'id': 1773, 'name': 'klangoo', 'code': 'klangoo'}>, 'VECTARA': <Supplier.VECTARA: {'id': 2927, 'name': 'Vectara', 'code': 'vectara'}>, 'PICOVOICE': <Supplier.PICOVOICE: {'id': 1778, 'name': 'picovoice', 'code': 'picovoice'}>, 'SACREBLEU': <Supplier.SACREBLEU: {'id': 1782, 'name': 'sacrebleu', 'code': 'sacrebleu'}>, 'UNIVERSITYOFHELSINKI': <Supplier.UNIVERSITYOFHELSINKI: {'id': 1786, 'name': 'universityofhelsinki', 'code': 'universityofhelsinki'}>, 'VUMICHIEN': <Supplier.VUMICHIEN: {'id': 1787, 'name': 'vumichien', 'code': 'vumichien'}>, 'YOURTTS': <Supplier.YOURTTS: {'id': 1789, 'name': 'yourtts', 'code': 'yourtts'}>, 'CORE42': <Supplier.CORE42: {'id': 12371, 'name': 'Core42', 'code': 'core42'}>, 'SCALESERP': <Supplier.SCALESERP: {'id': 10473, 'name': 'Scale SERP', 'code': 'scaleserp'}>, 'SPEECHMATICS': <Supplier.SPEECHMATICS: {'id': 10930, 'name': 'Speechmatics', 'code': 'speechmatics'}>, 'IBM': <Supplier.IBM: {'id': 10931, 'name': 'IBM', 'code': 'ibm'}>, 'PLAYHT': <Supplier.PLAYHT: {'id': 14573, 'name': 'PlayHT', 'code': 'playht'}>, 'VOYAGE_AI': <Supplier.VOYAGE_AI: {'id': 25056, 'name': 'Voyage AI', 'code': 'voyage-ai'}>, 'WIKIPEDIA': <Supplier.WIKIPEDIA: {'id': 11150, 'name': 'Wikipedia', 'code': 'wikipedia'}>, 'JINA_AI': <Supplier.JINA_AI: {'id': 26964, 'name': 'Jina Ai', 'code': 'jina-ai'}>, 'SAMBANOVA': <Supplier.SAMBANOVA: {'id': 17861, 'name': 'SambaNova', 'code': 'sambanova'}>, 'HUME_AI': <Supplier.HUME_AI: {'id': 17905, 'name': 'Hume AI', 'code': 'hume-ai'}>, 'QCRI': <Supplier.QCRI: {'id': 1803, 'name': 'QCRI', 'code': 'qcri'}>, 'STABILITYAI': <Supplier.STABILITYAI: {'id': 1784, 'name': 'Stability AI', 'code': 'stabilityai'}>, 'TARJAMA': <Supplier.TARJAMA: {'id': 22755, 'name': 'Tarjama', 'code': 'tarjama'}>, 'LUMA_AI': <Supplier.LUMA_AI: {'id': 24593, 'name': 'Luma AI', 'code': 'luma-ai'}>, 'COHERE': <Supplier.COHERE: {'id': 25059, 'name': 'Cohere', 'code': 'cohere'}>, 'GROQ_KSA': <Supplier.GROQ_KSA: {'id': 25579, 'name': 'Groq KSA', 'code': 'groq-ksa'}>, 'PARADIGM_NETWORKS': <Supplier.PARADIGM_NETWORKS: {'id': 29093, 'name': 'Paradigm Networks', 'code': 'paradigm-networks'}>, 'SESAME_AI_LABS': <Supplier.SESAME_AI_LABS: {'id': 29337, 'name': 'Sesame AI Labs', 'code': 'sesame-ai-labs'}>, 'MOONSHOT_AI': <Supplier.MOONSHOT_AI: {'id': 37644, 'name': 'Moonshot AI', 'code': 'moonshot-ai'}>, 'CREWAI': <Supplier.CREWAI: {'id': 16094, 'name': 'CrewAI', 'code': 'crewai'}>, 'SDAIA': <Supplier.SDAIA: {'id': 210, 'name': 'sdaia', 'code': 'sdaia'}>, 'UNBABEL': <Supplier.UNBABEL: {'id': 1808, 'name': 'Unbabel', 'code': 'unbabel'}>, 'DEEPGRAM': <Supplier.DEEPGRAM: {'id': 1799, 'name': 'Deepgram', 'code': 'deepgram'}>, 'EBAY': <Supplier.EBAY: {'id': 1800, 'name': 'eBay', 'code': 'ebay'}>, 'IDENTV': <Supplier.IDENTV: {'id': 1801, 'name': 'IdenTV', 'code': 'identv'}>, 'PANGEANIC': <Supplier.PANGEANIC: {'id': 1802, 'name': 'Pangeanic', 'code': 'pangeanic'}>, 'TREATMENT': <Supplier.TREATMENT: {'id': 1807, 'name': 'Treatment', 'code': 'treatment'}>, 'HUGGINGFACE': <Supplier.HUGGINGFACE: {'id': 1771, 'name': 'huggingface', 'code': 'huggingface'}>, 'STREAMN': <Supplier.STREAMN: {'id': 1785, 'name': 'streamn', 'code': 'streamn'}>, 'YDSHIEH': <Supplier.YDSHIEH: {'id': 1788, 'name': 'ydshieh', 'code': 'ydshieh'}>, 'AWS': <Supplier.AWS: {'id': 1763, 'name': 'AWS', 'code': 'aws'}>, 'DEEPINFRA': <Supplier.DEEPINFRA: {'id': 20164, 'name': 'Deep Infra', 'code': 'deepinfra'}>, 'MARITACA_AI': <Supplier.MARITACA_AI: {'id': 17296, 'name': 'Maritaca AI', 'code': 'maritaca-ai'}>, 'GROQ': <Supplier.GROQ: {'id': 6839, 'name': 'Groq', 'code': 'groq'}>, 'CEREBRAS': <Supplier.CEREBRAS: {'id': 19790, 'name': 'Cerebras', 'code': 'cerebras'}>, 'TOGETHER_AI': <Supplier.TOGETHER_AI: {'id': 17845, 'name': 'Together AI', 'code': 'together-ai'}>}, '_value2member_map_': {}, '_unhashable_values_': [{'id': 1, 'name': 'aixplain', 'code': 'aixplain'}, {'id': 1769, 'name': 'google', 'code': 'google'}, {'id': 11688, 'name': 'TimeChat', 'code': 'timechat'}, {'id': 29334, 'name': 'Canopy Labs', 'code': 'canopy-labs'}, {'id': 29342, 'name': 'Composio', 'code': 'composio'}, {'id': 14770, 'name': 'Mistral AI', 'code': 'mistralai'}, {'id': 1781, 'name': 'revai', 'code': 'revai'}, {'id': 1783, 'name': 'sautech', 'code': 'sautech'}, {'id': 1766, 'name': 'Microsoft', 'code': 'azure'}, {'id': 1776, 'name': 'NVIDIA', 'code': 'nvidia'}, {'id': 16249, 'name': 'OpenWeather', 'code': 'openweather'}, {'id': 65776, 'name': 'SerpApi', 'code': 'serpapi'}, {'id': 32961, 'name': 'Fanar', 'code': 'fanar'}, {'id': 1779, 'name': 'puretalkai', 'code': 'puretalkai'}, {'id': 1806, 'name': 'Sukoon', 'code': 'sukoon'}, {'id': 1775, 'name': 'modermt', 'code': 'modermt'}, {'id': 1780, 'name': 'pyannoteAI', 'code': 'pyannote'}, {'id': 20131, 'name': 'Firecrawl', 'code': 'firecrawl'}, {'id': 14588, 'name': 'Resemble AI', 'code': 'resembleai'}, {'id': 11238, 'name': 'MyShell AI', 'code': 'myshell'}, {'id': 29643, 'name': 'Beijing Academy of Artificial Intelligence', 'code': 'BAAI'}, {'id': 10482, 'name': 'ElevenLabs', 'code': 'elevenlabs'}, {'id': 34640, 'name': 'Lara Translate', 'code': 'lara-translate'}, {'id': 32839, 'name': 'Lambda Ai', 'code': 'lambda-ai'}, {'id': 17852, 'name': 'Fireworks AI', 'code': 'fireworks-ai'}, {'id': 24097, 'name': 'xAI', 'code': 'xai'}, {'id': 1777, 'name': 'OpenAI', 'code': 'openai'}, {'id': 19379, 'name': 'Tavily', 'code': 'tavily'}, {'id': 1409, 'name': 'aplicata', 'code': 'aplicata'}, {'id': 1767, 'name': 'British Telecom', 'code': 'britishtelecom'}, {'id': 1768, 'name': 'meta', 'code': 'meta'}, {'id': 1796, 'name': 'AppTek-SpaceToon', 'code': 'apptek-spacetoon'}, {'id': 1797, 'name': 'AppTek2', 'code': 'apptek'}, {'id': 1770, 'name': 'houndify', 'code': 'houndify'}, {'id': 1804, 'name': 'Ramsa', 'code': 'ramsa'}, {'id': 1805, 'name': 'RDI', 'code': 'rdi'}, {'id': 1772, 'name': 'kateb', 'code': 'kateb'}, {'id': 1773, 'name': 'klangoo', 'code': 'klangoo'}, {'id': 2927, 'name': 'Vectara', 'code': 'vectara'}, {'id': 1778, 'name': 'picovoice', 'code': 'picovoice'}, {'id': 1782, 'name': 'sacrebleu', 'code': 'sacrebleu'}, {'id': 1786, 'name': 'universityofhelsinki', 'code': 'universityofhelsinki'}, {'id': 1787, 'name': 'vumichien', 'code': 'vumichien'}, {'id': 1789, 'name': 'yourtts', 'code': 'yourtts'}, {'id': 12371, 'name': 'Core42', 'code': 'core42'}, {'id': 10473, 'name': 'Scale SERP', 'code': 'scaleserp'}, {'id': 10930, 'name': 'Speechmatics', 'code': 'speechmatics'}, {'id': 10931, 'name': 'IBM', 'code': 'ibm'}, {'id': 14573, 'name': 'PlayHT', 'code': 'playht'}, {'id': 25056, 'name': 'Voyage AI', 'code': 'voyage-ai'}, {'id': 11150, 'name': 'Wikipedia', 'code': 'wikipedia'}, {'id': 26964, 'name': 'Jina Ai', 'code': 'jina-ai'}, {'id': 17861, 'name': 'SambaNova', 'code': 'sambanova'}, {'id': 17905, 'name': 'Hume AI', 'code': 'hume-ai'}, {'id': 1803, 'name': 'QCRI', 'code': 'qcri'}, {'id': 1784, 'name': 'Stability AI', 'code': 'stabilityai'}, {'id': 22755, 'name': 'Tarjama', 'code': 'tarjama'}, {'id': 24593, 'name': 'Luma AI', 'code': 'luma-ai'}, {'id': 25059, 'name': 'Cohere', 'code': 'cohere'}, {'id': 25579, 'name': 'Groq KSA', 'code': 'groq-ksa'}, {'id': 29093, 'name': 'Paradigm Networks', 'code': 'paradigm-networks'}, {'id': 29337, 'name': 'Sesame AI Labs', 'code': 'sesame-ai-labs'}, {'id': 37644, 'name': 'Moonshot AI', 'code': 'moonshot-ai'}, {'id': 16094, 'name': 'CrewAI', 'code': 'crewai'}, {'id': 210, 'name': 'sdaia', 'code': 'sdaia'}, {'id': 1808, 'name': 'Unbabel', 'code': 'unbabel'}, {'id': 1799, 'name': 'Deepgram', 'code': 'deepgram'}, {'id': 1800, 'name': 'eBay', 'code': 'ebay'}, {'id': 1801, 'name': 'IdenTV', 'code': 'identv'}, {'id': 1802, 'name': 'Pangeanic', 'code': 'pangeanic'}, {'id': 1807, 'name': 'Treatment', 'code': 'treatment'}, {'id': 1771, 'name': 'huggingface', 'code': 'huggingface'}, {'id': 1785, 'name': 'streamn', 'code': 'streamn'}, {'id': 1788, 'name': 'ydshieh', 'code': 'ydshieh'}, {'id': 1763, 'name': 'AWS', 'code': 'aws'}, {'id': 20164, 'name': 'Deep Infra', 'code': 'deepinfra'}, {'id': 17296, 'name': 'Maritaca AI', 'code': 'maritaca-ai'}, {'id': 6839, 'name': 'Groq', 'code': 'groq'}, {'id': 19790, 'name': 'Cerebras', 'code': 'cerebras'}, {'id': 17845, 'name': 'Together AI', 'code': 'together-ai'}], '_member_type_': <class 'object'>, '_value_repr_': None, 'AIXPLAIN': <Supplier.AIXPLAIN: {'id': 1, 'name': 'aixplain', 'code': 'aixplain'}>, 'GOOGLE': <Supplier.GOOGLE: {'id': 1769, 'name': 'google', 'code': 'google'}>, 'TIMECHAT': <Supplier.TIMECHAT: {'id': 11688, 'name': 'TimeChat', 'code': 'timechat'}>, 'CANOPY_LABS': <Supplier.CANOPY_LABS: {'id': 29334, 'name': 'Canopy Labs', 'code': 'canopy-labs'}>, 'COMPOSIO': <Supplier.COMPOSIO: {'id': 29342, 'name': 'Composio', 'code': 'composio'}>, 'MISTRALAI': <Supplier.MISTRALAI: {'id': 14770, 'name': 'Mistral AI', 'code': 'mistralai'}>, 'REVAI': <Supplier.REVAI: {'id': 1781, 'name': 'revai', 'code': 'revai'}>, 'SAUTECH': <Supplier.SAUTECH: {'id': 1783, 'name': 'sautech', 'code': 'sautech'}>, 'AZURE': <Supplier.AZURE: {'id': 1766, 'name': 'Microsoft', 'code': 'azure'}>, 'NVIDIA': <Supplier.NVIDIA: {'id': 1776, 'name': 'NVIDIA', 'code': 'nvidia'}>, 'OPENWEATHER': <Supplier.OPENWEATHER: {'id': 16249, 'name': 'OpenWeather', 'code': 'openweather'}>, 'SERPAPI': <Supplier.SERPAPI: {'id': 65776, 'name': 'SerpApi', 'code': 'serpapi'}>, 'FANAR': <Supplier.FANAR: {'id': 32961, 'name': 'Fanar', 'code': 'fanar'}>, 'PURETALKAI': <Supplier.PURETALKAI: {'id': 1779, 'name': 'puretalkai', 'code': 'puretalkai'}>, 'SUKOON': <Supplier.SUKOON: {'id': 1806, 'name': 'Sukoon', 'code': 'sukoon'}>, 'MODERMT': <Supplier.MODERMT: {'id': 1775, 'name': 'modermt', 'code': 'modermt'}>, 'PYANNOTE': <Supplier.PYANNOTE: {'id': 1780, 'name': 'pyannoteAI', 'code': 'pyannote'}>, 'FIRECRAWL': <Supplier.FIRECRAWL: {'id': 20131, 'name': 'Firecrawl', 'code': 'firecrawl'}>, 'RESEMBLEAI': <Supplier.RESEMBLEAI: {'id': 14588, 'name': 'Resemble AI', 'code': 'resembleai'}>, 'MYSHELL': <Supplier.MYSHELL: {'id': 11238, 'name': 'MyShell AI', 'code': 'myshell'}>, 'BAAI': <Supplier.BAAI: {'id': 29643, 'name': 'Beijing Academy of Artificial Intelligence', 'code': 'BAAI'}>, 'ELEVENLABS': <Supplier.ELEVENLABS: {'id': 10482, 'name': 'ElevenLabs', 'code': 'elevenlabs'}>, 'LARA_TRANSLATE': <Supplier.LARA_TRANSLATE: {'id': 34640, 'name': 'Lara Translate', 'code': 'lara-translate'}>, 'LAMBDA_AI': <Supplier.LAMBDA_AI: {'id': 32839, 'name': 'Lambda Ai', 'code': 'lambda-ai'}>, 'FIREWORKS_AI': <Supplier.FIREWORKS_AI: {'id': 17852, 'name': 'Fireworks AI', 'code': 'fireworks-ai'}>, 'XAI': <Supplier.XAI: {'id': 24097, 'name': 'xAI', 'code': 'xai'}>, 'OPENAI': <Supplier.OPENAI: {'id': 1777, 'name': 'OpenAI', 'code': 'openai'}>, 'TAVILY': <Supplier.TAVILY: {'id': 19379, 'name': 'Tavily', 'code': 'tavily'}>, 'APLICATA': <Supplier.APLICATA: {'id': 1409, 'name': 'aplicata', 'code': 'aplicata'}>, 'BRITISHTELECOM': <Supplier.BRITISHTELECOM: {'id': 1767, 'name': 'British Telecom', 'code': 'britishtelecom'}>, 'META': <Supplier.META: {'id': 1768, 'name': 'meta', 'code': 'meta'}>, 'APPTEK_SPACETOON': <Supplier.APPTEK_SPACETOON: {'id': 1796, 'name': 'AppTek-SpaceToon', 'code': 'apptek-spacetoon'}>, 'APPTEK': <Supplier.APPTEK: {'id': 1797, 'name': 'AppTek2', 'code': 'apptek'}>, 'HOUNDIFY': <Supplier.HOUNDIFY: {'id': 1770, 'name': 'houndify', 'code': 'houndify'}>, 'RAMSA': <Supplier.RAMSA: {'id': 1804, 'name': 'Ramsa', 'code': 'ramsa'}>, 'RDI': <Supplier.RDI: {'id': 1805, 'name': 'RDI', 'code': 'rdi'}>, 'KATEB': <Supplier.KATEB: {'id': 1772, 'name': 'kateb', 'code': 'kateb'}>, 'KLANGOO': <Supplier.KLANGOO: {'id': 1773, 'name': 'klangoo', 'code': 'klangoo'}>, 'VECTARA': <Supplier.VECTARA: {'id': 2927, 'name': 'Vectara', 'code': 'vectara'}>, 'PICOVOICE': <Supplier.PICOVOICE: {'id': 1778, 'name': 'picovoice', 'code': 'picovoice'}>, 'SACREBLEU': <Supplier.SACREBLEU: {'id': 1782, 'name': 'sacrebleu', 'code': 'sacrebleu'}>, 'UNIVERSITYOFHELSINKI': <Supplier.UNIVERSITYOFHELSINKI: {'id': 1786, 'name': 'universityofhelsinki', 'code': 'universityofhelsinki'}>, 'VUMICHIEN': <Supplier.VUMICHIEN: {'id': 1787, 'name': 'vumichien', 'code': 'vumichien'}>, 'YOURTTS': <Supplier.YOURTTS: {'id': 1789, 'name': 'yourtts', 'code': 'yourtts'}>, 'CORE42': <Supplier.CORE42: {'id': 12371, 'name': 'Core42', 'code': 'core42'}>, 'SCALESERP': <Supplier.SCALESERP: {'id': 10473, 'name': 'Scale SERP', 'code': 'scaleserp'}>, 'SPEECHMATICS': <Supplier.SPEECHMATICS: {'id': 10930, 'name': 'Speechmatics', 'code': 'speechmatics'}>, 'IBM': <Supplier.IBM: {'id': 10931, 'name': 'IBM', 'code': 'ibm'}>, 'PLAYHT': <Supplier.PLAYHT: {'id': 14573, 'name': 'PlayHT', 'code': 'playht'}>, 'VOYAGE_AI': <Supplier.VOYAGE_AI: {'id': 25056, 'name': 'Voyage AI', 'code': 'voyage-ai'}>, 'WIKIPEDIA': <Supplier.WIKIPEDIA: {'id': 11150, 'name': 'Wikipedia', 'code': 'wikipedia'}>, 'JINA_AI': <Supplier.JINA_AI: {'id': 26964, 'name': 'Jina Ai', 'code': 'jina-ai'}>, 'SAMBANOVA': <Supplier.SAMBANOVA: {'id': 17861, 'name': 'SambaNova', 'code': 'sambanova'}>, 'HUME_AI': <Supplier.HUME_AI: {'id': 17905, 'name': 'Hume AI', 'code': 'hume-ai'}>, 'QCRI': <Supplier.QCRI: {'id': 1803, 'name': 'QCRI', 'code': 'qcri'}>, 'STABILITYAI': <Supplier.STABILITYAI: {'id': 1784, 'name': 'Stability AI', 'code': 'stabilityai'}>, 'TARJAMA': <Supplier.TARJAMA: {'id': 22755, 'name': 'Tarjama', 'code': 'tarjama'}>, 'LUMA_AI': <Supplier.LUMA_AI: {'id': 24593, 'name': 'Luma AI', 'code': 'luma-ai'}>, 'COHERE': <Supplier.COHERE: {'id': 25059, 'name': 'Cohere', 'code': 'cohere'}>, 'GROQ_KSA': <Supplier.GROQ_KSA: {'id': 25579, 'name': 'Groq KSA', 'code': 'groq-ksa'}>, 'PARADIGM_NETWORKS': <Supplier.PARADIGM_NETWORKS: {'id': 29093, 'name': 'Paradigm Networks', 'code': 'paradigm-networks'}>, 'SESAME_AI_LABS': <Supplier.SESAME_AI_LABS: {'id': 29337, 'name': 'Sesame AI Labs', 'code': 'sesame-ai-labs'}>, 'MOONSHOT_AI': <Supplier.MOONSHOT_AI: {'id': 37644, 'name': 'Moonshot AI', 'code': 'moonshot-ai'}>, 'CREWAI': <Supplier.CREWAI: {'id': 16094, 'name': 'CrewAI', 'code': 'crewai'}>, 'SDAIA': <Supplier.SDAIA: {'id': 210, 'name': 'sdaia', 'code': 'sdaia'}>, 'UNBABEL': <Supplier.UNBABEL: {'id': 1808, 'name': 'Unbabel', 'code': 'unbabel'}>, 'DEEPGRAM': <Supplier.DEEPGRAM: {'id': 1799, 'name': 'Deepgram', 'code': 'deepgram'}>, 'EBAY': <Supplier.EBAY: {'id': 1800, 'name': 'eBay', 'code': 'ebay'}>, 'IDENTV': <Supplier.IDENTV: {'id': 1801, 'name': 'IdenTV', 'code': 'identv'}>, 'PANGEANIC': <Supplier.PANGEANIC: {'id': 1802, 'name': 'Pangeanic', 'code': 'pangeanic'}>, 'TREATMENT': <Supplier.TREATMENT: {'id': 1807, 'name': 'Treatment', 'code': 'treatment'}>, 'HUGGINGFACE': <Supplier.HUGGINGFACE: {'id': 1771, 'name': 'huggingface', 'code': 'huggingface'}>, 'STREAMN': <Supplier.STREAMN: {'id': 1785, 'name': 'streamn', 'code': 'streamn'}>, 'YDSHIEH': <Supplier.YDSHIEH: {'id': 1788, 'name': 'ydshieh', 'code': 'ydshieh'}>, 'AWS': <Supplier.AWS: {'id': 1763, 'name': 'AWS', 'code': 'aws'}>, 'DEEPINFRA': <Supplier.DEEPINFRA: {'id': 20164, 'name': 'Deep Infra', 'code': 'deepinfra'}>, 'MARITACA_AI': <Supplier.MARITACA_AI: {'id': 17296, 'name': 'Maritaca AI', 'code': 'maritaca-ai'}>, 'GROQ': <Supplier.GROQ: {'id': 6839, 'name': 'Groq', 'code': 'groq'}>, 'CEREBRAS': <Supplier.CEREBRAS: {'id': 19790, 'name': 'Cerebras', 'code': 'cerebras'}>, 'TOGETHER_AI': <Supplier.TOGETHER_AI: {'id': 17845, 'name': 'Together AI', 'code': 'together-ai'}>, '__new__': <function Enum.__new__ at 0x00000202A6E0B920>}",
+                "_sort_order_": 26
+            },
+            "version": "gpt-4o",
+            "license": null,
+            "privacy": {
+                "_value_": "Private",
+                "_name_": "PRIVATE",
+                "__objclass__": "{'_generate_next_value_': <function Enum._generate_next_value_ at 0x00000202A6E0BA60>, '__module__': 'aixplain.v1.enums.privacy', '__doc__': 'Enumeration of possible privacy levels.\\n\\n    This enum defines the different levels of privacy that can be associated with\\n    an asset or resource, including public, private, and restricted privacy levels.\\n\\n    Attributes:\\n        PUBLIC (str): Public privacy level.\\n        PRIVATE (str): Private privacy level.\\n        RESTRICTED (str): Restricted privacy level.\\n    ', '_new_member_': <built-in method __new__ of type object at 0x00007FFF108A0E30>, '_use_args_': False, '_member_names_': ['PUBLIC', 'PRIVATE', 'RESTRICTED'], '_member_map_': {'PUBLIC': <Privacy.PUBLIC: 'Public'>, 'PRIVATE': <Privacy.PRIVATE: 'Private'>, 'RESTRICTED': <Privacy.RESTRICTED: 'Restricted'>}, '_value2member_map_': {'Public': <Privacy.PUBLIC: 'Public'>, 'Private': <Privacy.PRIVATE: 'Private'>, 'Restricted': <Privacy.RESTRICTED: 'Restricted'>}, '_unhashable_values_': [], '_member_type_': <class 'object'>, '_value_repr_': None, 'PUBLIC': <Privacy.PUBLIC: 'Public'>, 'PRIVATE': <Privacy.PRIVATE: 'Private'>, 'RESTRICTED': <Privacy.RESTRICTED: 'Restricted'>, '__new__': <function Enum.__new__ at 0x00000202A6E0B920>}",
+                "_sort_order_": 1
+            },
+            "cost": {
+                "price": 1e-05,
+                "unitType": "TOKEN",
+                "unitTypeScale": null
+            },
+            "api_key": "5511b4d2cc4e6ccf2555e4c8fdf168b5338624d5e6dab26de88cb8cf70bf9684",
+            "additional_info": {
+                "code": "",
+                "parameters": {
+                    "language": [
+                        "en"
+                    ],
+                    "temperature": [
+                        "0"
+                    ],
+                    "max_tokens": [
+                        "200"
+                    ],
+                    "history": [
+                        ""
+                    ]
+                },
+                "inputs": [],
+                "attributes": [
+                    {
+                        "name": "max_context_length",
+                        "code": "128000"
+                    }
+                ]
+            },
+            "url": "https://models.aixplain.com/api/v1/execute",
+            "backend_url": "https://platform-api.aixplain.com",
+            "function": "text-generation",
+            "is_subscribed": false,
+            "created_at": "2024-11-19 14:43:54.941000+00:00",
+            "input_params": {
+                "text": {
+                    "code": "text",
+                    "dataType": "text",
+                    "required": true,
+                    "multipleValues": false,
+                    "defaultValues": [],
+                    "isFixed": false
+                },
+                "temperature": {
+                    "code": "temperature",
+                    "dataType": "number",
+                    "required": false,
+                    "multipleValues": false,
+                    "defaultValues": [],
+                    "isFixed": false
+                },
+                "prompt": {
+                    "code": "prompt",
+                    "dataType": "text",
+                    "required": false,
+                    "multipleValues": false,
+                    "defaultValues": null,
+                    "isFixed": false
+                },
+                "context": {
+                    "code": "context",
+                    "dataType": "text",
+                    "required": false,
+                    "multipleValues": false,
+                    "defaultValues": null,
+                    "isFixed": false
+                },
+                "language": {
+                    "code": "language",
+                    "dataType": "label",
+                    "required": false,
+                    "multipleValues": false,
+                    "defaultValues": [],
+                    "isFixed": true
+                },
+                "script": {
+                    "code": "script",
+                    "dataType": "label",
+                    "required": false,
+                    "multipleValues": false,
+                    "defaultValues": [],
+                    "isFixed": true
+                }
+            },
+            "output_params": {
+                "data": {
+                    "code": "data",
+                    "dataType": "text",
+                    "defaultValue": []
+                }
+            },
+            "model_params": {
+                "text": {
+                    "name": "text",
+                    "required": true,
+                    "value": null,
+                    "isFixed": false,
+                    "values": [],
+                    "defaultValues": [],
+                    "availableOptions": [],
+                    "dataType": "text",
+                    "dataSubType": "json",
+                    "multipleValues": true
+                },
+                "template": {
+                    "name": "template",
+                    "required": false,
+                    "value": null,
+                    "isFixed": true,
+                    "values": [
+                        {
+                            "value": "[{\"role\": \"user\", \"content\": \"<data>\"}]",
+                            "label": "Template"
+                        }
+                    ],
+                    "defaultValues": [],
+                    "availableOptions": [],
+                    "dataType": "text",
+                    "dataSubType": "text",
+                    "multipleValues": false
+                },
+                "prompt": {
+                    "name": "prompt",
+                    "required": false,
+                    "value": null,
+                    "isFixed": false,
+                    "values": [
+                        {
+                            "value": " ",
+                            "label": "Prompt"
+                        }
+                    ],
+                    "defaultValues": [],
+                    "availableOptions": [],
+                    "dataType": "text",
+                    "dataSubType": "text",
+                    "multipleValues": false
+                },
+                "context": {
+                    "name": "context",
+                    "required": false,
+                    "value": null,
+                    "isFixed": false,
+                    "values": [
+                        {
+                            "value": " ",
+                            "label": "Context"
+                        }
+                    ],
+                    "defaultValues": [],
+                    "availableOptions": [],
+                    "dataType": "text",
+                    "dataSubType": "text",
+                    "multipleValues": false
+                },
+                "language": {
+                    "name": "language",
+                    "required": false,
+                    "value": null,
+                    "isFixed": true,
+                    "values": [
+                        {
+                            "value": "en",
+                            "label": "English"
+                        }
+                    ],
+                    "defaultValues": [],
+                    "availableOptions": [],
+                    "dataType": "label",
+                    "dataSubType": "label",
+                    "multipleValues": false
+                },
+                "script": {
+                    "name": "script",
+                    "required": false,
+                    "value": null,
+                    "isFixed": true,
+                    "values": [],
+                    "defaultValues": [],
+                    "availableOptions": [],
+                    "dataType": "label",
+                    "dataSubType": "label",
+                    "multipleValues": false
+                },
+                "temperature": {
+                    "name": "temperature",
+                    "required": false,
+                    "value": null,
+                    "isFixed": false,
+                    "values": [],
+                    "defaultValues": [
+                        {
+                            "value": "0",
+                            "label": "0"
+                        }
+                    ],
+                    "availableOptions": [],
+                    "dataType": "text",
+                    "dataSubType": "number",
+                    "multipleValues": false
+                },
+                "max_tokens": {
+                    "name": "max_tokens",
+                    "required": false,
+                    "value": null,
+                    "isFixed": false,
+                    "values": [],
+                    "defaultValues": [
+                        {
+                            "value": "200",
+                            "label": "200"
+                        }
+                    ],
+                    "availableOptions": [],
+                    "dataType": "text",
+                    "dataSubType": "number",
+                    "multipleValues": false
+                },
+                "history": {
+                    "name": "history",
+                    "required": false,
+                    "value": null,
+                    "isFixed": false,
+                    "values": [
+                        {
+                            "value": " ",
+                            "label": "default"
+                        }
+                    ],
+                    "defaultValues": [
+                        {
+                            "value": "",
+                            "label": "default"
+                        }
+                    ],
+                    "availableOptions": [],
+                    "dataType": "text",
+                    "dataSubType": "text",
+                    "multipleValues": false
+                },
+                "tools": {
+                    "name": "tools",
+                    "required": false,
+                    "value": null,
+                    "isFixed": false,
+                    "values": [],
+                    "defaultValues": [],
+                    "availableOptions": [],
+                    "dataType": "text",
+                    "dataSubType": "json",
+                    "multipleValues": false
+                }
+            },
+            "supports_streaming": true,
+            "function_type": {
+                "_value_": "ai",
+                "_name_": "AI",
+                "__objclass__": "{'_generate_next_value_': <function Enum._generate_next_value_ at 0x00000202A6E0BA60>, '__module__': 'aixplain.v1.enums.function_type', '__doc__': 'Enumeration of function types in the aiXplain system.\\n\\n    This enum defines the different types of functions and services available\\n    in the system, including AI models, data processing utilities, and\\n    integration components.\\n\\n    Attributes:\\n        AI (str): Artificial Intelligence function type.\\n        SEGMENTOR (str): Data segmentation function type.\\n        RECONSTRUCTOR (str): Data reconstruction function type.\\n        UTILITY (str): Utility function type.\\n        METRIC (str): Metric/evaluation function type.\\n        SEARCH (str): Search function type.\\n        INTEGRATION (str): Integration connector function type. # i.e. slack\\n        CONNECTION (str): Connection function type. # slack - action\\n        MCP_CONNECTION (str): MCP connection function type.\\n        MCPSERVER (str): MCP server is for on-prem solution. It should be treated like a model. # ONPREM_MCP_MODEL\\n    ', '_new_member_': <built-in method __new__ of type object at 0x00007FFF108A0E30>, '_use_args_': False, '_member_names_': ['AI', 'SEGMENTOR', 'RECONSTRUCTOR', 'UTILITY', 'METRIC', 'SEARCH', 'INTEGRATION', 'CONNECTION', 'MCP_CONNECTION', 'MCPSERVER'], '_member_map_': {'AI': <FunctionType.AI: 'ai'>, 'SEGMENTOR': <FunctionType.SEGMENTOR: 'segmentor'>, 'RECONSTRUCTOR': <FunctionType.RECONSTRUCTOR: 'reconstructor'>, 'UTILITY': <FunctionType.UTILITY: 'utility'>, 'METRIC': <FunctionType.METRIC: 'metric'>, 'SEARCH': <FunctionType.SEARCH: 'search'>, 'INTEGRATION': <FunctionType.INTEGRATION: 'connector'>, 'CONNECTION': <FunctionType.CONNECTION: 'connection'>, 'MCP_CONNECTION': <FunctionType.MCP_CONNECTION: 'mcpconnection'>, 'MCPSERVER': <FunctionType.MCPSERVER: 'mcpserver'>}, '_value2member_map_': {'ai': <FunctionType.AI: 'ai'>, 'segmentor': <FunctionType.SEGMENTOR: 'segmentor'>, 'reconstructor': <FunctionType.RECONSTRUCTOR: 'reconstructor'>, 'utility': <FunctionType.UTILITY: 'utility'>, 'metric': <FunctionType.METRIC: 'metric'>, 'search': <FunctionType.SEARCH: 'search'>, 'connector': <FunctionType.INTEGRATION: 'connector'>, 'connection': <FunctionType.CONNECTION: 'connection'>, 'mcpconnection': <FunctionType.MCP_CONNECTION: 'mcpconnection'>, 'mcpserver': <FunctionType.MCPSERVER: 'mcpserver'>}, '_unhashable_values_': [], '_member_type_': <class 'object'>, '_value_repr_': None, 'AI': <FunctionType.AI: 'ai'>, 'SEGMENTOR': <FunctionType.SEGMENTOR: 'segmentor'>, 'RECONSTRUCTOR': <FunctionType.RECONSTRUCTOR: 'reconstructor'>, 'UTILITY': <FunctionType.UTILITY: 'utility'>, 'METRIC': <FunctionType.METRIC: 'metric'>, 'SEARCH': <FunctionType.SEARCH: 'search'>, 'INTEGRATION': <FunctionType.INTEGRATION: 'connector'>, 'CONNECTION': <FunctionType.CONNECTION: 'connection'>, 'MCP_CONNECTION': <FunctionType.MCP_CONNECTION: 'mcpconnection'>, 'MCPSERVER': <FunctionType.MCPSERVER: 'mcpserver'>, '__new__': <function Enum.__new__ at 0x00000202A6E0B920>}",
+                "_sort_order_": 0
+            },
+            "status": "onboarded",
+            "temperature": 0.0
+        }
+    }
+}
